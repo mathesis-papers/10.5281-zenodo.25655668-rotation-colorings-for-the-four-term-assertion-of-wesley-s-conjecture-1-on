@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Rotation colorings for the four-term assertion of Wesley's Conjecture 1 on Fibonacci gaps, extending Host, Kra and Maass with Zhuravleva's estimate},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Fibonacci arithmetic progressions; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Rotation colorings for the four-term assertion of Wesley's Conjecture 1 on Fibonacci gaps, extending Host, Kra and Maass with Zhuravleva's estimate}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{26 December 2026}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Wesley's Conjecture~1 (2025, \cite[\S4.3, p.~16]{W}) asserts in part
+that $n(\mathrm{AP}_F,4;2)=\infty$. This already follows from Zhuravleva's
+estimate (2011, \cite[Theorem~2]{Z}) and the semicircle construction of
+Host, Kra and Maass (2014, \cite[Lemma~7.4]{H}).
+Extending that construction, we show that a rotation coded by two
+complementary half-open intervals avoids monochromatic four-term arithmetic
+progressions with positive Fibonacci difference exactly when its angle
+is $\pm\beta$ modulo one, where $\beta=(5-\sqrt5)/10$, and the longer
+interval has length at most $3(1-3\beta)$. This holds for each initial phase.
+For the first $M\ge12$ positive Fibonacci terms, we give the exact range of
+angles that work for every phase by extending Zhuravleva's separation
+analysis down to $1/6$.
+\end{abstract}
+
+\section{The conjecture and the classification}
+
+Let $f_0=0$, $f_1=1$, $f_{m+2}=f_{m+1}+f_m$ for $m\ge0$, and
+$F=\{f_m:m\ge1\}$. Wesley writes $n(\mathrm{AP}_F,4;2)$ for the least
+$N$ such that every two-coloring of $[N]=\{1,\ldots,N\}$ contains a
+monochromatic progression $a,a+d,a+2d,a+3d$ with $d\in F$.
+If no such $N$ exists the value is $\infty$. The quantity $\Delta(F,3;4)$
+concerns three terms in four colors with two possibly different gaps in $F$.
+Wesley \cite[\S4.3, p.~16]{W} states
+\begin{quote}
+\textquotedblleft Conjecture 1. $\Delta(F,3;4)=n(\mathrm{AP}_F,4;2)=\infty$.\textquotedblright
+\end{quote}
+Wesley reports $n(\mathrm{AP}_F,4;2)>8000$ \cite[p.~16]{W}.
+Wesley \cite[pp.~2--3]{W} credits Farhangi and Grytczuk
+\cite[Theorem~2, pp.~3--4]{FG} with the first proof that
+$\mathrm{AP}_F$ is not 2-regular, meaning that some length can be avoided
+in two colors. Wesley's explicit coloring avoids five terms
+\cite[Theorem~2 and \S3.2]{W}.
+We classify the rotations that avoid four terms, allowing unequal intervals.
+This also excludes longer progressions by taking their first four terms.
+
+For $\Delta(F,3;4)=\infty$, see the separate Lean4Human proof \cite{S}.
+The release credits the GitHub account \texttt{loning}, and its \href{https://github.com/lean4human/L4H-20261211-100033-3A6B-WesleyFourColorThreeTermFibonacciGapAvoidance/pull/2}{pull request}
+was opened by the AI coding agent Codex.
+
+\begin{theorem}\label{main}
+Let $t,b\in\mathbb R$ and $0<c<1$. Color a positive integer $n$ by
+the interval $[0,c)$ or $[c,1)$ containing the fractional part $\{nt+b\}$.
+This coloring avoids every monochromatic four-term arithmetic progression
+with positive Fibonacci common difference if and only if
+\[
+ t\equiv\pm\beta\pmod1,\qquad
+ \max(c,1-c)\le 3(1-3\beta),\qquad \beta=\frac{5-\sqrt5}{10}.
+\]
+\end{theorem}
+
+\clearpage
+\begin{corollary}[Zhuravleva \cite{Z} with Host, Kra and Maass \cite{H}, formalized in Lean4Human \cite{L}]\label{finite}
+Let $F$ be the set of positive Fibonacci numbers. Then $n(\mathrm{AP}_F,4;2)=\infty$.
+That is, for each positive integer $N$ there is a two-coloring of
+$\{1,\ldots,N\}$ avoiding monochromatic four-term arithmetic progressions
+with common difference in $F$.
+\end{corollary}
+\begin{proof}
+Take $t=(5-\sqrt5)/10$, $b=0$ and $c=1/2$ in Theorem~\ref{main}
+and restrict to $[N]$, since $3(1-3t)>1/2$.
+\end{proof}
+
+\noindent The Lean4Human release \cite{L} credits the GitHub account
+\texttt{loning}. The AI coding agent Codex (\texttt{gpt-6.2-sol}) opened the
+\href{https://github.com/lean4human/L4H-20261211-093932-372D-WesleyFourTermFibonacciGapAvoidance/pull/2}{pull request}, which reports that Codex
+prepared the proof materials and independently checked the target and solution.
+
+\section{What the earlier bounds imply}
+
+Write $\dist{x}=\min_{j\in\mathbb Z}|x-j|$ and $\varphi=(1+\sqrt5)/2$.
+Zhuravleva \cite[Corollary~2 and Theorem~2, p.~3]{Z} proved
+\[
+ \sup_{t\in\mathbb R}\inf_{m\ge1}\dist{f_mt}
+ =\inf_{m\ge1}\dist{f_m\beta}
+ =1-3\beta=\frac{\varphi-1}{\varphi+2}>\frac{17}{100}.
+\]
+Pandey's modular bound \cite[Theorem~5, p.~6]{P} also gives the lower
+bound at $\beta$. For $k\ge1$, let $M=f_{2k+2}+f_{2k+4}$. The theorem puts the residues of
+$f_m f_{2k+2}$ for $2\le m\le4k+2$ in
+$[f_{2k+1},M-f_{2k+1}]$. Divide by $M$ and let $k$ tend to infinity
+for fixed $m$. The ratios $f_{2k+2}/M$ and $f_{2k+1}/M$ tend to
+$\beta$ and $1-3\beta$, respectively, since successive Fibonacci ratios
+tend to $\varphi$. The index $1$ duplicates $2$.
+
+For $\varepsilon>0$ and steps $d$ with $\dist{dt}>\varepsilon$, Host, Kra and Maass
+\cite[preprint, proof of Lemma~7.4, p.~29]{H} use semicircles to avoid length
+$1+\lceil1/(2\varepsilon)\rceil$. Taking $t=\beta$ and
+$\varepsilon=17/100$ already gives Corollary~2. Farhangi and Grytczuk
+\cite[Theorem~2, pp.~3--4]{FG} give the bound in terms of the supremum
+above, as Wesley notes \cite[p.~3]{W}.
+
+For $k\ge1$, Zhuravleva \cite[Lemmas~6.1 and~6.2, pp.~509, 515]{J}
+describes the graph of $\min_{1\le m\le4k+3}\dist{f_m x}$ near $\beta$
+and isolates its peak above $1-3\beta$. The converse for four terms
+requires control down to $1/6$. We determine the entire interval at
+this lower threshold for every prefix of length at least twelve.
+
+\section{Four points on the circle}
+
+Put $L=\max(c,1-c)$. For irrational $t$ and a positive integer $d$,
+put $s=\dist{dt}$. Up to translation and reflection the four phases are
+$0,s,2s,3s$ modulo one. Their shortest containing closed arc has length
+\begin{equation}\label{span}
+ A(s)=\min(3s,1-s).
+\end{equation}
+Indeed, delete the largest gap between consecutive points around the
+circle. For $s<1/3$ the gaps are $s,s,s,1-3s$. For $1/3<s<1/2$ the
+order is $0,3s-1,s,2s$ and the gaps are $3s-1,1-2s,s,1-2s$, with
+largest gap $s$. Irrationality excludes the dividing values.
+
+If the points lie in a half-open interval of length at most $L$, their
+span is strictly less than $L$. Conversely, if $A(s)<L$, an open set of
+translations puts all four points inside the longer interval. The phases
+$\{at+b\}$ for positive integers $a$ are dense, so one of these translations
+occurs. Thus avoidance for the gap $d$ is equivalent to $L\le A(s)$.
+
+For rational $t$ of denominator $q$, the map $(u,v)\mapsto(v,u+v)$
+permutes pairs modulo $q$. The orbit of $(0,1)$ returns to its start,
+so some positive Fibonacci number is divisible by $q$. That gap gives
+four identical phases. Consequently avoidance forces irrationality and,
+since $L\ge1/2$, requires
+\begin{equation}\label{band}
+ \dist{f_m x}\ge 1/6\quad(m\ge1),\qquad x=\dist{t}\in[0,1/2].
+\end{equation}
+
+\section{Why the angle and interval bound are sharp}
+
+Put $\psi=(1-\sqrt5)/2$. We use the residue calculation underlying
+Zhuravleva's formulas \cite[eqs.~(5.5)--(5.8), pp.~507--508]{J}.
+Wesley's identity
+\cite[Lemma~2, p.~2]{W2} with coefficients $3,-1$ gives
+\[
+ 5\beta f_m=3f_m-f_{m+1}+\psi^m.
+\]
+Indeed $5\beta=3-\varphi$ and $f_{m+1}-\varphi f_m=\psi^m$
+by the recurrence and the values at $m=0,1$.
+The residues $r_m$ of $3f_m-f_{m+1}$ modulo five cycle through
+$4,2,1,3$ starting at $m=0$, since the next pair is again $4,2$.
+Thus
+\begin{equation}\label{cycle}
+ \{\beta f_m\}=(r_m+\psi^m)/5\qquad(m\ge1).
+\end{equation}
+Indeed $|\psi|<1$ puts the right side strictly between zero and one.
+Williams (\texttt{tradingartofwar}) and ChatGPT collaborators
+\cite[\S5]{V} give the same cycle starting at $m=2$.
+
+
+\begin{proposition}\label{prefix}
+Let $f_0=0$, $f_1=1$, $f_{m+2}=f_{m+1}+f_m$ and $\beta=(5-\sqrt5)/10$.
+For an integer $M\ge12$, let $p,q$ be the largest indices at most $M$
+congruent to $2,0$ modulo four, respectively. Then
+\[
+ \left\{x\in[0,1/2]:\min_{1\le m\le M}\min_{j\in\mathbb Z}|f_m x-j|\ge1/6\right\}
+ =
+ \left[\frac{\lfloor f_p\beta\rfloor+1/6}{f_p},
+       \frac{\lfloor f_q\beta\rfloor+5/6}{f_q}\right].
+\]
+\end{proposition}
+
+\begin{proof}
+At each index $m$ intersect the preceding set with the union of
+$[(j+1/6)/f_m,(j+5/6)/f_m]$ over integers $j$. Starting from $[0,1/2]$,
+the changes through index 12 are
+\[
+\begin{array}{c|l@{\qquad}c|l}
+m & \text{remaining set} & m & \text{remaining set}\\ \hline
+1 &[1/6,1/2] & 6 &\{1/6\}\cup[13/48,5/18]\\
+3 &[1/6,5/12] &10 &\{1/6\}\cup[91/330,5/18]\\
+4 &[1/6,5/18]\cup[7/18,5/12] &12 &[91/330,239/864]\\
+5 &\{1/6\}\cup[7/30,5/18] &&
+\end{array}
+\]
+In particular $f_{12}=144$ removes $1/6$. Since $\lfloor55\beta\rfloor=15$
+and $\lfloor144\beta\rfloor=39$, this proves the base case.
+
+For $k\ge10$, $|\psi|^k/5<(5/8)^{10}/5<1/500$.
+By \eqref{cycle}, for even $k$ the phase $\{f_k\beta\}$ is within
+$1/500$ of $1/5$ if $k\equiv2\pmod4$, or of $4/5$ if $k\equiv0\pmod4$.
+Its distance to the nearer endpoint of $[1/6,5/6]$ is between
+$0.030$ and $0.036$, since $1/5-1/6=1/30$.
+
+Assume the formula holds through $m-1\ge12$. The recurrence gives
+\[
+ f_m=3f_{m-3}+2f_{m-4}=5f_{m-4}+3f_{m-5}.
+\]
+Each current endpoint
+lies within $0.036/f_k$ of $\beta$ for its defining index $k$.
+If $m$ is odd, the indices are $m-1,m-3$. As $f_m\le5f_{m-3}$,
+the shift $|f_m(x-\beta)|$ is at most $0.18$ throughout the interval.
+The phase at $\beta$ is within $1/500$ of $2/5$ or $3/5$, so the
+whole interval survives.
+
+If $m$ is even, the indices are $m-2,m-4$. Now $f_m\le8f_{m-4}$
+by the recurrence, so the shift is at most $0.288$. Starting within
+$1/500$ of $1/5$ or $4/5$, this shift can cross only the nearer
+endpoint of $[1/6,5/6]$ and cannot reach another integer translate
+of that interval. Indeed, the distance to the next translate is at
+least $1/5-1/500+1/6>0.288$. The new endpoint on this side is closer to $\beta$
+than the one from $m-4$, since $0.036/f_m<0.030/f_{m-4}$ by
+$f_m\ge 5f_{m-4}$. This replaces precisely the lower endpoint for
+$m\equiv2\pmod4$ and the upper endpoint for $m\equiv0\pmod4$.
+\end{proof}
+
+\paragraph{Conclusion of the proof of Theorem~\ref{main}.}
+Both endpoints tend to $\beta$ as $M\to\infty$, so \eqref{band}
+forces $x=\beta$ and hence $t\equiv\pm\beta\pmod1$.
+It remains to minimize \eqref{span} for this angle. At $m=1,2,3,4$
+the distances are $\beta,\beta,1-2\beta,1-3\beta$. For $m\ge5$,
+\eqref{cycle} and $|\psi|^5<(5/8)^5<1/10$ put the distances between
+$9/50$ and $21/50$. Thus the smallest distance is $1-3\beta$ and the
+largest is $1-2\beta$. It follows that
+\[
+ \min_{m\ge1} A(\dist{f_m\beta})
+ =\min\{3(1-3\beta),2\beta\}=3(1-3\beta).
+\]
+The gap $f_4=3$ gives equality. The half-open interval criterion now
+proves both directions of Theorem~\ref{main}.\hfill$\square$
+
+\section{Raising the separation threshold}
+
+For an integer $M\ge12$ let $p,q,\beta$ be as in Proposition~\ref{prefix}
+and put $a_j=\lfloor f_j\beta\rfloor$.
+For every real $h\ge1/6$ we have
+\begin{equation}\label{levels}
+ \left\{x\in[0,1/2]:\min_{1\le j\le M}\dist{f_jx}\ge h\right\}
+ =
+ \left[\frac{a_p+h}{f_p},
+ \min\left\{\frac{1-h}{3},\frac{a_q+1-h}{f_q}\right\}\right],
+\end{equation}
+where reversed endpoints mean the empty set.
+Thus only three indices, $4,p,q$, can determine the minimum once
+it reaches $1/6$.
+
+For $M=4k+3$ and $h>1-3\beta$, \eqref{levels} restates Zhuravleva's
+Lemmas~6.1 and~6.2 \cite[pp.~509, 515]{J} in terms of level sets.
+Indeed $p=4k+2$, and in Zhuravleva's notation \cite[eq.~(5.3), p.~506]{J}
+the recurrence and \eqref{cycle} give
+$5T_p=3f_{4k}+f_{4k-1}-1=3f_p-f_{p+1}-1=5a_p$.
+The two sides of the peak are $f_px-a_p$ and $1-3x$.
+Equation~\eqref{levels} also treats $1/6\le h\le1-3\beta$ and the other
+prefix lengths. At $h=1-3\beta$ the right endpoint $\beta$ already
+occurs in the proof of \cite[Lemma~6.2]{J}.
+
+\begin{proof}
+By Proposition~\ref{prefix} it suffices to work on the interval for $h=1/6$,
+since the right side of \eqref{levels} also lies in it. On this interval,
+$91/330\le x\le239/864$ by the case $M=12$. The distances at indices
+$4$ and $10$ are $1-3x$ and $55x-15$, respectively. Their minimum
+is at most $5/29$, the value where the two lines cross.
+
+Put $u=|x-\beta|$. The endpoint estimates in the proof of
+Proposition~\ref{prefix} give $f_pu\le0.036$ on the left of $\beta$
+and $f_qu\le0.036$ on the right. Since $|p-q|=2$ and
+$f_{k+2}\le3f_k$ for $k\ge1$, both products are at most $0.108$
+throughout the interval. By \eqref{cycle} the phases at $p,q$ thus
+remain in $(0,1/2)$ and $(1/2,1)$, respectively, without crossing
+an integer. Their distances are $f_px-a_p$ and $a_q+1-f_qx$.
+
+For any other even $6\le j\le M$, we have $j+4\le M$ and
+$f_{j+4}\ge5f_j$, so $f_ju\le0.108/5$. At $\beta$ the phase lies in
+$(1/5,1/2)$ for $j\equiv2\pmod4$ and above $4/5$ for
+$j\equiv0\pmod4$. In the latter case $j\ge8$, so its excess over
+$4/5$ is less than $(5/8)^8/5<0.005$. In either case
+$\dist{f_jx}>0.195-0.108/5>5/29$ by \eqref{cycle}.
+
+For odd $5\le j\le M$, both $p,q$ are at least $j-3$.
+Since $f_j\le5f_{j-3}$, we get $f_ju\le5(0.036)=0.18$.
+Equation~\eqref{cycle} gives $\dist{f_j\beta}>0.38$, so
+$\dist{f_jx}>0.20$. Indices $1,2,3$ give $x,x,1-2x$, all above
+$5/29$. Thus only the distances at $4,p,q$ can attain the minimum.
+Requiring each of these three distances to be at least $h$ gives
+\eqref{levels}.
+\end{proof}
+
+Besides Zhuravleva's analysis \cite[Lemma~6.2]{J}, Williams
+(\texttt{tradingartofwar}) and ChatGPT collaborators
+\cite[\S3, (1)]{V} give a related interval for the smaller set of gaps
+$1,2,3,5,f_6,f_{10},\ldots,f_p$. For $h$ from $1-3\beta$ up to the
+maximum separation, their interval has endpoints $(a_p+h)/f_p$
+and $(1-h)/3$. Indeed, for $p=4m-2$ their identity
+$f_p\beta=c_m+(1+\varphi^{-p})/5$ gives $c_m=a_p$.
+At $h=1-3\beta$ the bound $(1-h)/3$ equals $\beta$ and
+$(a_q+1-h)/f_q$ exceeds $\beta$ by \eqref{cycle}. As $h$ increases,
+the first bound decreases faster.
+At $h=1/6$ the constraint from $q$ is decisive,
+since its upper endpoint is at most $239/864<5/18$ by
+Proposition~\ref{prefix} and the case $M=12$.
+
+\clearpage
+\section{Which rotations work for a finite set of gaps?}
+
+Take an integer $M\ge12$, $t\in\mathbb R$ and $0<c<1$. Write $x=\dist{t}$ and
+$L=\max(c,1-c)$. Color each positive integer $n$ according as $\{nt+b\}$
+lies in $[0,c)$ or $[c,1)$. For the gaps $f_1,\ldots,f_M$, this coloring
+avoids monochromatic four-term progressions for every $b\in\mathbb R$
+if and only if
+\begin{equation}\label{finiteangles}
+   D_M(x):=\min_{1\le j\le M}\dist{f_j x}\ \ge\ L/3.
+\end{equation}
+Thus \eqref{levels} with $h=L/3$ gives all the angles, including rational
+ones. For irrational $t$ the same test applies to each fixed $b$.
+
+Varying $b$ with start $a=1$ realizes every translation
+in Section~3. Formula~\eqref{span} still holds for $s=0,1/3,1/2$,
+when the distinct points number one, three and two, respectively.
+We therefore need $3s\ge L$ and $1-s\ge L$ for each $s=\dist{f_jx}$.
+The first condition is \eqref{finiteangles}. We show it forces the second.
+
+In fact, \eqref{finiteangles} implies $D_M(x)\ge1/6$ and
+$L\le3D_M(x)\le15/29$. We claim that $s<0.48$ for each $j$.
+For $j\le4$ this follows from $91/330\le x\le239/864$.
+For even $j\ge6$, \eqref{cycle} gives $\dist{f_j\beta}<0.22$,
+and $f_j|x-\beta|\le0.108$ by Section~5.
+
+For odd $j\ge5$, the direction of the shift matters. If $j\equiv1\pmod4$,
+then $q\ge j-1$ and $f_j\le2f_q$. The phase at $\beta$ is below $0.4$,
+and the right endpoint permits an increase of at most $2(0.036)=0.072$.
+If $j\equiv3\pmod4$, then $j\ge7$, $p\ge j-1$ and $f_j\le2f_p$.
+The phase at $\beta$ exceeds $0.6-(5/8)^7/5>0.592$, and the left
+endpoint permits a decrease of at most $0.072$. Neither phase crosses
+an integer since the total shift from $\beta$ is at most $0.18$.
+Thus in the first case $s<0.4+0.072<0.48$, and in the second
+$s<1-(0.592-0.072)=0.48$.
+Hence $1-s>0.52>15/29\ge L$.
+
+In particular, for $k=\lfloor(M-2)/4\rfloor$ the largest possible
+$L$ for all phases is
+\[
+  3\max_{0\le x\le1/2}D_M(x)
+  =\frac{3f_{2k+1}}{f_{2k+2}+f_{2k+4}},
+\]
+by Zhuravleva's maximum formula \cite[Theorem~3.1, p.~501]{J}.
+It exceeds $1/2$ since $D_M(\beta)\ge1-3\beta$, and equality in the
+length bound is allowed by the half-open convention.
+
+\paragraph{Verification.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Arith/Additive/WesleyFibonacciFourTermAvoidance.lean}{\texttt{two\_coloring}}
+gives one coloring globally and on every $[N]$, with
+$t=1-\beta=(2+\varphi)/5$, $b=0$, $c=1/2$. The
+\href{https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Arith/Additive/FibonacciSuperAccessibility.lean}{definitions of \texttt{fibSet} and \texttt{HasAP}}
+specify positive Fibonacci gaps and positive starts. The complementary residues
+$1,3,4,2$ appear in \href{https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Arith/Additive/WesleyFibonacciFourTermAvoidance.lean#L34-L71}{Trureturing's calculation}.
+The Lean4Human \href{https://github.com/lean4human/L4H-20261211-093932-372D-WesleyFourTermFibonacciGapAvoidance/blob/03203c9d6aff9eeb20709296bfa301a8b589d5f5/lean/proofs/proposition/Solution.lean}{Lean proof}
+deduces the \href{https://github.com/lean4human/L4H-20261211-093932-372D-WesleyFourTermFibonacciGapAvoidance/blob/03203c9d6aff9eeb20709296bfa301a8b589d5f5/lean/targets/proposition/Target.lean}{finite existence statement}
+of Corollary~\ref{finite} from this global coloring. Theorem~\ref{main},
+Proposition~\ref{prefix}, \eqref{levels} and \eqref{finiteangles} have written proofs.
+
+This result was found with trureturing, the authors' AI orchestration system,
+whose Codex agents wrote the proof and the Lean formalization of the existence
+assertion, and the note requires independent review before deposit.
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{H} B. Host, B. Kra and A. Maass,
+\emph{Variations on topological recurrence},
+\href{https://doi.org/10.1007/s00605-015-0765-0}{Monatsh. Math. \textbf{179} (2016), 57--89}.
+Preprint \href{https://arxiv.org/abs/1408.2728v1}{arXiv:1408.2728v1} (2014).
+\bibitem{P} R. K. Pandey,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Pandey/pandey7.pdf}{\emph{On Some Magnified Fibonacci Numbers Modulo a Lucas Number}},
+Journal of Integer Sequences \textbf{16} (2013), Article 13.1.7.
+\bibitem{J} V. Zhuravleva,
+\href{https://doi.org/10.5802/jtnb.846}{\emph{Diophantine approximations with Fibonacci numbers}},
+J. Th\'eor. Nombres Bordeaux \textbf{25} (2013), 499--520.
+\bibitem{FG} S. Farhangi and J. Grytczuk,
+\href{https://math.colgate.edu/~integers/graham11/graham11.pdf}{\emph{Distance Graphs and Arithmetic Progressions}},
+Integers \textbf{21A} (2021), \#A11.
+\bibitem{W} W. J. Wesley,
+\emph{Improved Ramsey-Type Theorems for Fibonacci Numbers and Other Sequences},
+Integers \textbf{25} (2025), \#A29.
+\href{https://doi.org/10.5281/zenodo.15091079}{doi:10.5281/zenodo.15091079}.
+\bibitem{W2} W. J. Wesley,
+\emph{The Fibonacci numbers are not 3-accessible},
+\href{https://arxiv.org/abs/2609.33744v1}{arXiv:2609.33744v1} (2026).
+\bibitem{Z} V. Zhuravleva,
+\emph{Diophantine approximations with Fibonacci numbers},
+\href{https://arxiv.org/abs/1112.6142v1}{arXiv:1112.6142v1} (2011).
+\bibitem{S} Lean4Human (GitHub account \texttt{loning}, pull request by the AI coding agent Codex),
+\href{https://github.com/lean4human/L4H-20261211-100033-3A6B-WesleyFourColorThreeTermFibonacciGapAvoidance/releases/tag/paper-proof-pr-2-455e40aacf47a31ec6544c09adb440cd112eed46}{\emph{Checked proof: Wesley's conjecture on four-color avoidance of three-term Fibonacci-gap sequences}}, 11 December 2026.
+\bibitem{L} Lean4Human (GitHub account \texttt{loning}, pull request by the AI coding agent Codex \texttt{gpt-6.2-sol}),
+\href{https://github.com/lean4human/L4H-20261211-093932-372D-WesleyFourTermFibonacciGapAvoidance/releases/tag/paper-proof-pr-2-03203c9d6aff9eeb20709296bfa301a8b589d5f5}{\emph{Checked proof: Wesley's four-term Fibonacci-gap conjecture}}, 11 December 2026.
+\bibitem{V} V. Williams (\texttt{tradingartofwar}) with ChatGPT collaborators,
+\href{https://github.com/tradingartofwar/the-lonely-runner-conjecture/blob/db289e5ab40c72ab5a60d8775fa07a96d760b828/notes/FIBONACCI_RECURRENCE.md}{\emph{Explaining the Fibonacci plateaus}},
+20 September 2026.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
