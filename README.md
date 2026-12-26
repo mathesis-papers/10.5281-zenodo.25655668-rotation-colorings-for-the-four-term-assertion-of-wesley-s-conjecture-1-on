@@ -5,13 +5,15 @@
 Wesley's Conjecture 1 (2025, §4.3, p. 16) asserts in part that n(AP_F,4;2) = ∞. This already follows from Zhuravleva's estimate (2011, Theorem 2) and the semicircle construction of Host, Kra and Maass (2014, Lemma 7.4). Extending that construction, we show that a rotation coded by two complementary half-open intervals avoids monochromatic four-term arithmetic progressions with positive Fibonacci difference exactly when its angle is ±β modulo one, where β = (5−√5)/10, and the longer interval has length at most 3(1−3β). This holds for each initial phase. For the first M ≥ 12 positive Fibonacci terms, we give the exact range of angles that work for every phase by extending Zhuravleva's separation analysis down to 1/6.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25655669](https://doi.org/10.5281/zenodo.25655669)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25655668](https://doi.org/10.5281/zenodo.25655668)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [wesley-2025-four-term-fibonacci-gap](https://mathesis-omega-research.apps.chrono-ai.fun/papers/wesley-2025-four-term-fibonacci-gap?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Rotation colorings for the four-term assertion of Wesley's Conjecture 1 on Fibonacci gaps, extending Host, Kra and Maass with Zhuravleva's estimate. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/wesley-2025-four-term-fibonacci-gap?version=1
+Haobo Ma, Wenlin Zhang (2026). Rotation colorings for the four-term assertion of Wesley's Conjecture 1 on Fibonacci gaps, extending Host, Kra and Maass with Zhuravleva's estimate. Mathesis, version 1. https://doi.org/10.5281/zenodo.25655669
 
 ## Statement progress
 
